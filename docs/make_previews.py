@@ -1,4 +1,3 @@
-"""Render widget previews offscreen (QT_QPA_PLATFORM=offscreen). Not real Windows screenshots."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from PySide6.QtWidgets import QApplication

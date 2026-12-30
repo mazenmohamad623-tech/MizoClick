@@ -1,14 +1,13 @@
-"""CI smoke run on real Windows: start the app, then load and run the speech model inside a Qt thread."""
 import sys
 import time
 
 import numpy as np
-import sounddevice  # noqa: F401  (PortAudio must load)
+import sounddevice
 from PySide6.QtWidgets import QApplication
 
 sys.path.insert(0, '.')
-from mizoclick import app as application  # noqa: E402
-from mizoclick.ui import Worker  # noqa: E402
+from mizoclick import app as application
+from mizoclick.ui import Worker
 
 qt = QApplication(sys.argv)
 application.check = lambda _model: ('ok', '')

@@ -86,11 +86,11 @@ def test_organize_requires_approval_and_moves(tmp_path):
     d, pl, a = mk(tmp_path)
     (d/'a.png').write_bytes(b'1'); (d/'b.pdf').write_bytes(b'2'); (d/'c.xyz').write_bytes(b'3')
     plan = a.propose('organize_desktop', {})
-    assert (d/'a.png').exists() and not pl.log           # preview changed nothing
+    assert (d/'a.png').exists() and not pl.log
     k = a.ticket(plan); assert 'Canceled' in a.resolve(k, False) and (d/'a.png').exists()
     k = a.ticket(plan); a.resolve(k, True)
     assert (d/'Images'/'a.png').exists() and (d/'PDF'/'b.pdf').exists() and (d/'c.xyz').exists()
-    with pytest.raises(PolicyError): a.resolve(k, True)  # single-use
+    with pytest.raises(PolicyError): a.resolve(k, True)
 
 
 def test_rejects_traversal_unknown_args_and_stale_changes(tmp_path):

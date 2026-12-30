@@ -1,4 +1,3 @@
-"""Deterministic command lane for typed and spoken commands. Never calls the model."""
 import re
 
 APPS = {'vs code': 'vscode', 'vscode': 'vscode', 'visual studio code': 'vscode', 'في اس كود': 'vscode',
@@ -18,7 +17,6 @@ _LETTERS = str.maketrans('أإآٱىة٠١٢٣٤٥٦٧٨٩', 'اااايه012345
 
 
 def normalize(text):
-    """Fold spelling variants and punctuation that speech recognition adds."""
     t = re.sub(r'[\u064b-\u0652\u0640\u0670]', '', text).translate(_LETTERS).casefold()
     t = re.sub(r'[،,.!؟?؛;:"«»\-]+', ' ', t)
     t = re.sub(r'\s+', ' ', t).strip()
@@ -30,7 +28,6 @@ def normalize(text):
 
 
 def parse(text):
-    """Return (tool_name, args) for an exact known command, else None."""
     raw = re.sub(r'\s+', ' ', text.strip().strip('.!؟?،')).casefold()
     m = re.fullmatch(r'(?:open|افتح|افتحلي|افتح لي) (?:folder|مجلد) (desktop|documents|downloads)/(.+)', raw)
     if m:
@@ -51,7 +48,7 @@ def parse(text):
         return 'set_volume', {'percent': NUMBERS[v] if v in NUMBERS else int(v)}
     m = re.fullmatch(OPEN + r' (?:(?:برنامج|تطبيق|مجلد|فولدر|the) )?(.+?)(?: folder)?', t)
     if m:
-        name = re.sub(r'^لل', 'ال', m.group(1))  # speech often hears "افتحلي التنزيلات" as "افتح للتنزيلات"
+        name = re.sub(r'^لل', 'ال', m.group(1))
         if name in APPS:
             return 'open_app', {'name': APPS[name]}
         if name in ALIASES:

@@ -1,4 +1,3 @@
-"""Configuration values edited only by the local user."""
 from dataclasses import dataclass, asdict
 from pathlib import Path
 import json

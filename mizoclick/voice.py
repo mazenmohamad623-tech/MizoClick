@@ -1,19 +1,16 @@
-"""Push-to-talk speech input. Audio stays in memory on this PC and is never saved or uploaded."""
 import os
 import queue
 import time
 
 import numpy as np
 
-# Progress bars crash windowed (no console) builds.
 if os.environ.get('MIZOCLICK_SHOW_PROGRESS') != '1':
     os.environ.setdefault('HF_HUB_DISABLE_PROGRESS_BARS', '1')
 os.environ.setdefault('HF_HUB_DISABLE_SYMLINKS_WARNING', '1')
 os.environ.setdefault('HF_HUB_DISABLE_TELEMETRY', '1')
 
 RATE = 16000
-BLOCK = 1600  # 100 ms
-# Words the recogniser should expect; helps with short Arabic commands.
+BLOCK = 1600
 HINTS = {'ar': 'افتح المفكرة، الحاسبة، سطح المكتب، التنزيلات، المستندات. اكتم الصوت. رتب سطح المكتب.',
          'en': 'Open Notepad, Calculator, Downloads, Documents. Mute. Organize desktop.'}
 
@@ -23,13 +20,11 @@ class VoiceError(RuntimeError):
 
 
 class Endpointer:
-    """Decides when the speaker has started and finished, from loudness alone."""
     def __init__(self, silence=1.2, wait=8.0, limit=20.0):
         self.silence, self.wait, self.limit = silence, wait, limit
         self.floor, self.quiet, self.total, self.loud, self.started = None, 0.0, 0.0, 0, False
 
     def feed(self, block):
-        """Return 'listen', 'done' (speech ended) or 'nothing' (nobody spoke)."""
         seconds = len(block) / RATE
         self.total += seconds
         rms = float(np.sqrt(np.mean(np.square(block)))) if len(block) else 0.0
@@ -59,7 +54,6 @@ def _microphone(callback):
 
 
 def record(stop, finish, stream_factory=_microphone):
-    """Record one utterance. `finish` ends it early and keeps it; `stop` cancels."""
     blocks = queue.Queue()
     ears, chunks = Endpointer(), []
     try:
@@ -106,9 +100,9 @@ class Transcriber:
         if self.model is None:
             try:
                 try:
-                    self.model = self.factory(self.size, True)   # already downloaded: stay offline
+                    self.model = self.factory(self.size, True)
                 except Exception:
-                    self.model = self.factory(self.size, False)  # first run: download once
+                    self.model = self.factory(self.size, False)
             except Exception as exc:
                 raise VoiceError('ما قدرت حمّل نموذج الصوت (بدو إنترنت أول مرة) / '
                                  f'Could not load the speech model: {str(exc)[:400]}') from exc
@@ -129,7 +123,6 @@ class Transcriber:
 
 
 def main():
-    """`python -m mizoclick.voice` downloads the speech model ahead of first use."""
     from .config import Config
     from .paths import config_path
     try:

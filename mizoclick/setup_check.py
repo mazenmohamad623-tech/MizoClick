@@ -1,4 +1,3 @@
-"""First-run helper: detect Ollama and the model, and say what to do. Loopback only."""
 import http.client
 import json
 
@@ -6,7 +5,6 @@ OLLAMA_DOWNLOAD = 'https://ollama.com/download/windows'
 
 
 def check(model, connection=None):
-    """Return (state, message). state: ok | no_ollama | no_model | cloud_tag."""
     conn = (connection or (lambda: http.client.HTTPConnection('127.0.0.1', 11434, timeout=3)))()
     try:
         conn.request('GET', '/api/tags'); res = conn.getresponse()

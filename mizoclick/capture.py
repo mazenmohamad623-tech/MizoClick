@@ -1,4 +1,3 @@
-"""Region screenshot: full-screen overlay, drag to select; returns PNG bytes."""
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QRect, Qt, Signal
 from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPen
 from PySide6.QtWidgets import QWidget

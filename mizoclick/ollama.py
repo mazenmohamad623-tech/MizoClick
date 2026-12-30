@@ -1,4 +1,3 @@
-"""Ollama native chat API. Production transport cannot leave IPv4 loopback."""
 import base64
 import http.client
 import json
@@ -24,7 +23,6 @@ def user_message(text, image=None):
 class Ollama:
     def __init__(self, cfg, *, connection=None):
         self.cfg = cfg
-        # Injection is for tests only. No endpoint/model tool can configure this.
         self.connection = connection or (lambda: http.client.HTTPConnection('127.0.0.1', 11434, timeout=90))
 
     def _request(self, method, path, body=None):

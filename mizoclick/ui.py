@@ -1,4 +1,3 @@
-"""PySide6 widgets: radial menu, result card, confirmation dialog, command bar."""
 import math
 from PySide6.QtCore import Qt, QPoint, QRectF, Signal, QThread, QObject
 from PySide6.QtGui import QColor, QFont, QPainter, QPen, QGuiApplication
@@ -106,7 +105,6 @@ class Card(QWidget):
 
 
 class Confirm(QDialog):
-    """Host-owned approval. Only a real click on Approve returns True."""
     def __init__(self, title, details, parent=None):
         super().__init__(parent, Qt.Dialog | Qt.WindowStaysOnTopHint)
         self.setWindowTitle('Confirm / تأكيد'); self.setStyleSheet(STYLE); self.setMinimumWidth(460)
@@ -154,5 +152,5 @@ class Worker(QObject):
     def run(self):
         try:
             self.done.emit(self.fn(self.text.emit), '')
-        except Exception as exc:  # shown to the user; never executed
+        except Exception as exc:
             self.done.emit(None, str(exc))

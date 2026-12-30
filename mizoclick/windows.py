@@ -1,4 +1,3 @@
-"""Windows-only platform adapter. No general command or keystroke injection."""
 import ctypes as C
 from ctypes import wintypes as W
 from dataclasses import dataclass
@@ -41,7 +40,7 @@ if WIN:
 
 
 def fixed(path):
-    return WIN and bool(path.drive) and fixed_type(path.anchor) == 3  # DRIVE_FIXED, not network/removable
+    return WIN and bool(path.drive) and fixed_type(path.anchor) == 3
 
 
 def make_scope(qpaths):
@@ -98,12 +97,10 @@ class WindowsPlatform:
 
     def move(self, a, b):
         self._windows()
-        # On Windows, os.rename fails if target already exists. No copying or replacement fallback.
         os.rename(a, b)
 
     def trash(self, p):
         self._windows()
-        # Import modern implementation directly. No legacy shell or permanent-delete fallback.
         try:
             from send2trash.win.modern import send2trash
         except ImportError as exc:
@@ -196,21 +193,20 @@ class GlobalKeys(QObject):
 
         @callback_type
         def handler(code, msg, addr):
-            if code == 0 and msg in (0x020B, 0x020C):  # WM_XBUTTONDOWN/UP
+            if code == 0 and msg in (0x020B, 0x020C):
                 data = MouseInfo.from_address(addr)
-                if data.mouseData >> 16 == button and not data.flags & 1:  # never injected events
+                if data.mouseData >> 16 == button and not data.flags & 1:
                     if msg == 0x020B:
                         self.down = self.down or time.monotonic()
                     else:
                         started, self.down = self.down, None
                         if started and (time.monotonic() - started)*1000 >= hold_ms:
                             self.radial.emit()
-                    # Reserve this button while enabled, even for short taps.
                     return 1
             return next_hook(None, code, msg, addr)
 
         self.callback = handler
-        self.hook = install(14, handler, module(None), 0)  # WH_MOUSE_LL
+        self.hook = install(14, handler, module(None), 0)
         return bool(self.hook)
 
     def clear(self):
@@ -273,13 +269,13 @@ def _classic(root, control=None):
     if cls.value.lower() != 'edit':
         return None
     style = style_of(hwnd, -16)
-    if style & 0x20 or _send(hwnd, 0x00D2):  # ES_PASSWORD or EM_GETPASSWORDCHAR
-        return Selection()  # Never fall through to another provider for a password field.
+    if style & 0x20 or _send(hwnd, 0x00D2):
+        return Selection()
     a, b = W.DWORD(), W.DWORD()
-    _send(hwnd, 0x00B0, C.addressof(a), C.addressof(b))  # EM_GETSEL
+    _send(hwnd, 0x00B0, C.addressof(a), C.addressof(b))
     if b.value <= a.value or b.value - a.value > 4500:
         return Selection()
-    length = _send(hwnd, 0x000E)  # WM_GETTEXTLENGTH
+    length = _send(hwnd, 0x000E)
     if length > 100_000:
         return None
     buf = C.create_unicode_buffer(length + 1)
@@ -299,7 +295,6 @@ def selection(root):
             return classic if foreground() == root else Selection()
     except (PolicyError, OSError):
         return Selection()
-    # No clipboard fallback. Use accessibility TextPattern, read only.
     try:
         import comtypes
         import comtypes.client
@@ -317,7 +312,7 @@ def selection(root):
             node = automation.GetFocusedElement()
             if not node or node.CurrentIsPassword or node.CurrentProcessId != _proc(root)[1]:
                 return Selection()
-            pattern = node.GetCurrentPattern(10014)  # TextPattern
+            pattern = node.GetCurrentPattern(10014)
             if not pattern:
                 return Selection()
             ranges = pattern.QueryInterface(mod.IUIAutomationTextPattern).GetSelection()
@@ -340,4 +335,4 @@ def replace(target, text):
     if not current or current.editable != target:
         raise PolicyError('The original selection or text changed. Copy and paste manually.')
     buf = C.create_unicode_buffer(text)
-    _send(target.control, 0x00C2, 1, C.addressof(buf))  # EM_REPLACESEL, with undo
+    _send(target.control, 0x00C2, 1, C.addressof(buf))

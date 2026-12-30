@@ -1,4 +1,3 @@
-"""Resource and user-data paths that work from source and from a PyInstaller exe."""
 import os
 import sys
 from pathlib import Path

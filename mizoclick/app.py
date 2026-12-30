@@ -1,4 +1,3 @@
-"""Tray application wiring. All approvals happen here, never in model output."""
 import sys
 import threading
 from pathlib import Path
@@ -19,7 +18,6 @@ from .setup_check import check
 from .ui import Card, CommandBar, Confirm, Radial, Worker
 from .voice import Transcriber, record
 
-# Spoken exact commands that run at once. Everything else keeps its confirmation dialog.
 VOICE_AUTO = ('open_app', 'open_folder')
 
 
@@ -186,7 +184,6 @@ class MizoClick(QObject):
                 self.card.finish(str(exc), success=False)
 
     def talk(self):
-        """Voice hotkey: start listening, or press again to say 'I am done'."""
         if self.listening:
             self.finish_talking.set()
             return

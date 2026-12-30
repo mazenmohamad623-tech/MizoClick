@@ -1,4 +1,3 @@
-"""Command-bar agent: model may only propose typed tools; the host approves."""
 from . import direct
 from .actions import PolicyError, schemas
 from dataclasses import replace
@@ -10,7 +9,6 @@ class Agent:
         self.client, self.actions = client, actions
 
     def propose(self, text, stop=None):
-        """Return (plan, note). Deterministic lane first; the model is used only if no exact match."""
         hit = direct.parse(text)
         if hit:
             return self.actions.propose(*hit), 'direct'

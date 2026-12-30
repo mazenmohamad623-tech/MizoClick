@@ -1,4 +1,3 @@
-"""Typed proposals, conservative file boundaries, and host-owned approvals."""
 import os
 import re
 import stat
@@ -44,7 +43,6 @@ def schemas():
             for name, (desc, fields) in SPECS.items()]
 
 
-# Reject ASCII control codes and bidirectional marks that can disguise paths or URLs.
 BAD_DISPLAY = re.compile(r'[\x00-\x1f\x7f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]')
 DEVICE = re.compile(r'^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[0-9¹²³])$', re.I)
 EMAIL = re.compile(r'[A-Za-z0-9.!#$%&*+/=?^_`{|}~\-]+@[A-Za-z0-9](?:[A-Za-z0-9.\-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}')
@@ -121,7 +119,6 @@ class Scope:
             mode = no_link(path).st_mode
         except FileNotFoundError:
             if expected in ('new', 'any'):
-                # Some Windows volumes allow short-name aliases; lstat above fails closed on matches.
                 return path
             raise PolicyError(f'Does not exist: {path}') from None
         if expected == 'new':
@@ -168,7 +165,6 @@ class Actions:
         return registry[name](**data)
 
     def ticket(self, plan):
-        # Tickets are ephemeral objects, not strings accepted from the model. One use.
         key = object()
         self._pending[key] = plan
         return key

@@ -1,5 +1,4 @@
 @echo off
-REM One command on Windows 10: build_exe.bat  -> dist\MizoClick\MizoClick.exe
 python -m venv .venv || exit /b 1
 call .venv\Scripts\activate.bat || exit /b 1
 python -m pip install -r requirements.txt pyinstaller==6.11.1 || exit /b 1

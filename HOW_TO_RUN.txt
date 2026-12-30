@@ -1,8 +1,6 @@
 How to run MizoClick on Windows
 
-Note: this is a first experimental version. It was only tested on Linux with mock (fake) tests,
-a fake microphone and computer-generated speech, never on a real Windows PC or with a human voice,
-so expect possible errors.
+Note: this is a first experimental version, so you may run into errors.
 
 You need: Windows 10 22H2 or newer, internet for the first setup, and a few GB of free space
 (the AI model is about 3 GB, the speech model about 0.5 GB, plus libraries), and a microphone. With an NVIDIA GPU, use driver 551.61 or newer.

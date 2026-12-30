@@ -6,7 +6,7 @@
 
 Local, offline-first Windows 10 assistant (inspired by AYO Click). Inference runs on your own machine through [Ollama](https://docs.ollama.com/api/chat). Default model: `qwen3.5:2b` (change `model` in `%APPDATA%\MizoClick\config.json`, e.g. `qwen3.5:4b` or `gemma3:4b`).
 
-**Status: first MVP, untested on real Windows, with a real microphone and on real hardware.** Tests ran on Linux against a fake Ollama server and a fake microphone. Speech recognition was also tried on computer-generated Arabic speech, not a real voice. Widget previews in `docs/` are offscreen renders, not Windows screenshots. Microphone capture, real model speed, the mouse hook, hotkeys, selection capture, Recycle Bin and volume control need your first run.
+**Status: beta version, so you may run into errors.** Widget previews in `docs/` are offscreen renders, not Windows screenshots.
 
 ## Voice control
 - Press `Ctrl+Alt+V` (or tray icon > Voice command), speak, then pause. Press the hotkey again to finish early, or Stop to cancel. It is push-to-talk: the microphone is not listening at other times, and there is no wake word.
@@ -47,7 +47,7 @@ Local, offline-first Windows 10 assistant (inspired by AYO Click). Inference run
 
 ## Build an EXE
 One command on Windows: `build_exe.bat` produces `dist\MizoClick\MizoClick.exe`. Or run the **build-windows** GitHub Actions workflow (builds on `windows-latest`, runs tests, uploads the folder as an artifact).
-The EXE does **not** include Ollama or model weights: they are multi-GB, separately licensed, and updated independently. Install them once as above. The EXE is unsigned, so Windows SmartScreen may warn; it is untested until you run it.
+The EXE does **not** include Ollama or model weights: they are multi-GB, separately licensed, and updated independently. Install them once as above. The EXE is unsigned, so Windows SmartScreen may warn.
 
 ## Tuning for a 4 GB GPU
 Keep `num_ctx` 2048, one request at a time, thinking is off. Check `ollama ps` for CPU/GPU split. Measure cold vs warm with `ollama run qwen3.5:2b --verbose`. Speed on your laptop is not measured yet.

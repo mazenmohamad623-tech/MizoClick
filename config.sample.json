@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:2b",
+  "keep_alive": "20m",
+  "num_ctx": 2048,
+  "language": "ar",
+  "radial_hotkey": "Ctrl+Alt+Space",
+  "command_hotkey": "Ctrl+Alt+K",
+  "mouse_button": "XButton2",
+  "hold_ms": 400,
+  "voice_hotkey": "Ctrl+Alt+V",
+  "speech_model": "small"
+}

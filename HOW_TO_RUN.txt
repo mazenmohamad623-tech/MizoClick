@@ -1,0 +1,28 @@
+How to run MizoClick on Windows
+
+Note: this is a first experimental version. It was only tested on Linux with mock (fake) tests,
+a fake microphone and computer-generated speech, never on a real Windows PC or with a human voice,
+so expect possible errors.
+
+You need: Windows 10 22H2 or newer, internet for the first setup, and a few GB of free space
+(the AI model is about 3 GB, the speech model about 0.5 GB, plus libraries), and a microphone. With an NVIDIA GPU, use driver 551.61 or newer.
+
+Setup (once):
+1. Extract the ZIP (right-click > Extract All). Do not run files from inside the ZIP.
+2. Install Ollama: https://ollama.com/download/windows
+3. Open Command Prompt and run:  ollama pull qwen3.5:2b
+4. Install Python 3.11 (Windows installer 64-bit, keep "py launcher" ticked):
+   https://www.python.org/downloads/release/python-3119/
+
+5. Allow microphone access for desktop apps (Windows Settings > Privacy > Microphone).
+
+Run: open the MizoClick folder and double-click start_mizoclick.bat. The first start downloads
+libraries. If Windows shows "Windows protected your PC", continue (More info > Run anyway) only
+if you trust where you got the file. Keep the black window open.
+
+Voice: press Ctrl+Alt+V, say the command, pause. The default language is Arabic; for English set
+"language": "en" in %APPDATA%\MizoClick\config.json. If the speech libraries fail to load, install
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+Use: radial menu Ctrl+Alt+Space (or hold the mouse side button), command bar Ctrl+Alt+K,
+quit from the tray icon next to the clock. File actions ask for your approval first.
